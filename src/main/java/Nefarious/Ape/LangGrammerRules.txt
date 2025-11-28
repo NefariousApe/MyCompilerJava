@@ -1,0 +1,93 @@
+v3
+program        → declaration* EOF ;
+
+declaration    → funDeclaration | varDeclaration | statement;
+
+varDeclaration → "var" IDENTIFIER ("=" expression)? ";"
+funDeclaration → "fun" function ;
+function       → IDENTIFIER "(" parameters? ")" block;
+parameters     → IDENTIFIER ( "," IDENTIFIER )* ;
+
+statement      → exprStmt
+               | ifStmt
+               | printStmt
+               | whileStmt
+               | forStmt
+               | block
+               | returnStmt
+               | break;
+
+ifStmt         → "if" "(" expression ")" statement ( "else" statement )? ;
+exprStmt       → expression ";" ;
+printStmt      → "print" expression ";" ;
+whileStmt      → "while" "(" expression ")" statement ;
+forStmt        → "for" "(" ( varDeclaration | exprStmt | ";" ) expression? ";" expression? ")" statement;
+block          → "{" + declaration + "}" ;
+returnStmt     → "return" expression? ";" ;
+break          → "break" ";" ;
+
+expression     → comma ;
+comma          → assignment ("," assignment)* ;
+assignment     → IDENTIFIER "=" assignment | ternary ;
+ternary        → logic_or ("?" expression ":" expression)*;
+logic_or       → logic_and ( "or" logic_and )* ;
+logic_and      → equality ( "and" equality )* ;
+equality       → comparison ( ( "!=" | "==" ) comparison )* ;
+comparison     → term ( ( ">" | ">=" | "<" | "<=" ) term )* ;
+term           → factor ( ( "-" | "+" ) factor )* ;
+factor         → unary ( ( "/" | "*" ) unary )* ;
+unary          → ( "!" | "-" ) unary | primary ;
+call           → primary ( "(" arguments? ")" )* ;
+arguments     → expression ( "," expression )* ;
+primary        → NUMBER | STRING | "true" | "false" | "nil"
+               | "(" expression ")" | IDENTIFIER | "fun" "(" parameters? ")" block;
+
+
+v2
+program        → statement* EOF ;
+
+statement      → exprStmt
+               | printStmt ;
+
+exprStmt       → expression ";" ;
+printStmt      → "print" expression ";" ;
+
+expression     → comma;
+comma          → ternary ("," ternary);
+ternary        → equality ("?" comma ":" comma)*;
+equality       → comparison ( ( "!=" | "==" ) comparison )* ;
+comparison     → term ( ( ">" | ">=" | "<" | "<=" ) term )* ;
+term           → factor ( ( "-" | "+" ) factor )* ;
+factor         → unary ( ( "/" | "*" ) unary )* ;
+unary          → ( "!" | "-" ) unary | primary ;
+primary        → NUMBER | STRING | "true" | "false" | "nil"
+               | "(" expression ")" ;
+
+
+
+
+
+
+v1
+expression     → equality ;
+equality       → comparison ( ( "!=" | "==" ) comparison )* ;
+comparison     → term ( ( ">" | ">=" | "<" | "<=" ) term )* ;
+term           → factor ( ( "-" | "+" ) factor )* ;
+factor         → unary ( ( "/" | "*" ) unary )* ;
+unary          → ( "!" | "-" ) unary
+               | primary ;
+primary        → NUMBER | STRING | "true" | "false" | "nil"
+               | "(" expression ")" ;
+
+v0
+expression     → literal
+               | unary
+               | binary
+               | grouping ;
+
+literal        → NUMBER | STRING | "true" | "false" | "nil" ;
+grouping       → "(" expression ")" ;
+unary          → ( "-" | "!" ) expression ;
+binary         → expression operator expression ;
+operator       → "==" | "!=" | "<" | "<=" | ">" | ">="
+               | "+"  | "-"  | "*" | "/" ;
